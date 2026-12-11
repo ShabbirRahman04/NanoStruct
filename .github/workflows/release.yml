@@ -1,0 +1,20 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: python Nanowire_Size_Calculator.py selftest
+      - run: pyinstaller --onefile --windowed --name Nanowire_Size_Calculator --add-data "LICENSE.txt;." Nanowire_Size_Calculator.py
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Nanowire_Size_Calculator.exe

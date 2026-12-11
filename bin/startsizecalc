@@ -1,0 +1,24 @@
+#!/bin/sh
+
+TOOLDIR="$1"
+
+if [ -z "$TOOLDIR" ]; then
+    echo "Error: tool directory was not provided."
+    exit 1
+fi
+
+# Work inside the session's results folder: the file-transfer window (startfilexfer) shows this folder.
+if [ "${SESSIONDIR}" != "" ] ; then
+   RESULTDIR=`echo ${SESSIONDIR} | sed -e "s/sessions/results/"`
+   mkdir -p "${RESULTDIR}"
+   if [ -d "${RESULTDIR}" ] ; then
+      cd "${RESULTDIR}"
+   fi
+fi
+
+# Reopen the calculator when its window is closed, so the session stays alive.
+while :
+do
+   python "${TOOLDIR}/Nanowire_Size_Calculator.py"
+   sleep 1
+done

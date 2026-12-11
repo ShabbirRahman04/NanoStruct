@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+nanowire_results*.txt
+build/
+dist/
+*.spec

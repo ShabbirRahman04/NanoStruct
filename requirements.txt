@@ -1,0 +1,1 @@
+# No packages needed: the calculator uses only the Python standard library (Tkinter comes with Python).

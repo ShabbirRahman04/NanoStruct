@@ -1,0 +1,14 @@
+#!/bin/sh
+
+if [ "${SESSIONDIR}" != "" ] ; then
+   RESULTDIR=`echo ${SESSIONDIR} | sed -e "s/sessions/results/"`
+   mkdir -p ${RESULTDIR}
+   if [ -d ${RESULTDIR} ] ; then
+      cd ${RESULTDIR}
+   fi
+fi
+
+while :
+do
+   filexfer -geometry +25-75
+done

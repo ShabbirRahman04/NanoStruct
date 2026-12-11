@@ -1,0 +1,6 @@
+* text=auto
+*.py text eol=lf
+*.yml text eol=lf
+invoke text eol=lf
+startfilexfer text eol=lf
+startsizecalc text eol=lf

@@ -1,0 +1,8 @@
+#!/bin/sh
+
+/usr/bin/invoke_app "$@" -t nwsizecalc \
+    -w captive \
+    -u anaconda-7 \
+    -r none \
+    -c "startfilexfer" \
+    -C "startsizecalc @tool"
