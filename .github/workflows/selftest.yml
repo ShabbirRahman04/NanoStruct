@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python Nanowire_Size_Calculator.py selftest
+      - run: python "Nanostructure properties & Atom Calculator.py" selftest
       - name: Check the nanoHUB launcher files
         run: |
           for f in middleware/invoke bin/startfilexfer bin/startsizecalc; do
