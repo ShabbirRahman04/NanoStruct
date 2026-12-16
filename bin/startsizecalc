@@ -1,9 +1,17 @@
 #!/bin/sh
 
 TOOLDIR="$1"
+APP="Nanostructure_Properties_Atom_Calculator.py"
 
 if [ -z "$TOOLDIR" ]; then
     echo "Error: tool directory was not provided."
+    exit 1
+fi
+
+# Stop with a clear message if the program file is not where this launcher expects it
+# (this happens when the file is renamed but this script is not updated).
+if [ ! -f "${TOOLDIR}/${APP}" ]; then
+    echo "Error: ${TOOLDIR}/${APP} was not found. Check the file name in bin/startsizecalc."
     exit 1
 fi
 
@@ -19,6 +27,6 @@ fi
 # Reopen the calculator when its window is closed, so the session stays alive.
 while :
 do
-   python "${TOOLDIR}/Nanowire_Size_Calculator.py"
+   python "${TOOLDIR}/${APP}"
    sleep 1
 done

@@ -2,14 +2,14 @@
 """
 Nanostructure Properties & Atom Calculator   (version 1.1, nanoHUB edition)
 
-Copyright (C) 2026 Md. Shabbir Rahman Siam
+Copyright (C) 2026 Md. Shabbir Rahman Siam, Al Jubaer
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General
 Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
 option) any later version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
 without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
-Public License for more details. The full license text is in LICENSE.txt, which must stay next to this file
-(it is also shown in Help > License). If you share this program, share this readable file with LICENSE.txt.
+Public License for more details. The full license text is in the file LICENSE, which must stay next to this file
+(it is also shown in Help > License). If you share this program, share this readable file with LICENSE.
 
 Type 1-3 lattice constants (they are averaged), pick FCC / BCC / HCP and a shape
 (Cylinder, Sphere, Rectangle).
@@ -19,9 +19,9 @@ Type 1-3 lattice constants (they are averaged), pick FCC / BCC / HCP and a shape
                                 get nm sizes, area and number of atoms.
   Mode 2  Area -> sizes       : give a cross-section area, get several width / length options.
 
-Run:        py Nanostructure Properties & Atom Calculator.py
+Run:        py Nanostructure_Properties_Atom_Calculator.py
 Manual:     Help > Manual (or key F1) inside the program
-Self-test:  py Nanostructure_Properties_&_Atom_Calculator.py selftest
+Self-test:  py Nanostructure_Properties_Atom_Calculator.py selftest
 Needs only Python 3 with Tkinter (included in the python.org installer). No other packages.
 
 On nanoHUB: started by middleware/invoke (bin/startsizecalc). 'Save as TXT' then writes the file into the
@@ -40,7 +40,7 @@ except ImportError:                       # the calculations still work without 
 
 TITLE = "Nanostructure Properties & Atom Calculator"
 VERSION = "v1.1"
-AUTHOR = "Md. Shabbir Rahman Siam"        # <- change here if you want another name
+AUTHOR = "Md. Shabbir Rahman Siam, Al Jubaer"        # <- change here if you want another name
 YEAR = "2026"
 UI_FONT = "Segoe UI" if sys.platform.startswith("win") else "Helvetica"   # Linux (nanoHUB) has no Segoe UI
 SQRT3 = math.sqrt(3.0)
@@ -76,19 +76,22 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
 for more details.
 
-You should have received a copy of the GNU General Public License along with this program (file LICENSE.txt).
+You should have received a copy of the GNU General Public License along with this program (file LICENSE).
 If not, see <https://www.gnu.org/licenses/>.
 """ % (YEAR, AUTHOR)
 
 
 def read_license_file():
-    """The full GNU GPL text from LICENSE.txt next to the program (or inside a bundled .exe); None if not found."""
+    """The full GNU GPL text from LICENSE (or LICENSE.txt) next to the program (or inside a bundled .exe); None if not found."""
     here = os.path.dirname(os.path.abspath(__file__))
     for base in (getattr(sys, "_MEIPASS", None), here):
         if base:
             try:
-                with open(os.path.join(base, "LICENSE.txt"), encoding="utf-8") as f:
-                    return f.read()
+                for name in ("LICENSE.txt", "LICENSE"):
+                    path = os.path.join(base, name)
+                    if os.path.isfile(path):
+                        with open(path, encoding="utf-8") as f:
+                            return f.read()
             except OSError:
                 continue
     return None
@@ -131,7 +134,7 @@ ABOUT_TEXT = ("%s  %s\n\nAuthor: %s\nCopyright (C) %s %s\n\nLicense: GNU General
 
 MANUAL_TEXT = r"""# Nanostructure Properties & Atom Calculator - User Manual
 
-Version 1.1, by Md. Shabbir Rahman Siam
+Version 1.1, by Md. Shabbir Rahman Siam & Al Jubaer
 
 ## 1. What this program does
 
@@ -144,8 +147,8 @@ It is only a calculator. It does not write structure files and does not run simu
 ## 2. Starting the program
 
 - Install Python 3 from python.org (the standard installer includes Tkinter). No other package is needed.
-- Double-click `Nanostructure Properties & Atom Calculator.py`, or type `py Nanostructure_Properties_&_Atom_Calculator.py` in Command Prompt.
-- `py Nanostructure_Properties_&_Atom_Calculator.py selftest` runs the built-in checks without a window. It must end with ALL CHECKS PASSED.
+- Double-click `Nanostructure_Properties_Atom_Calculator.py`, or type `py Nanostructure_Properties_Atom_Calculator.py` in Command Prompt.
+- `py Nanostructure_Properties_Atom_Calculator.py selftest` runs the built-in checks without a window. It must end with ALL CHECKS PASSED.
 
 ### 2.1 On nanoHUB
 
@@ -288,9 +291,9 @@ Mode 'Area -> sizes', FCC, rectangle, area 20 nm2, ratios 5, 10, 15: you get sev
 
 ## 12. License
 
-Copyright (C) 2026 Md. Shabbir Rahman Siam. This program is free software, released under the GNU General Public License, version 3 or later, WITHOUT ANY WARRANTY. You may use, copy, change and share it. When you share it, changed or not, you must share it under the same license, together with the readable source code and the file LICENSE.txt. Help > License shows the notice and, when LICENSE.txt is next to the program, the full license text.
+Copyright (C) 2026 Md. Shabbir Rahman Siam & Al Jubaer. This program is free software, released under the GNU General Public License, version 3 or later, WITHOUT ANY WARRANTY. You may use, copy, change and share it. When you share it, changed or not, you must share it under the same license, together with the readable source code and the file LICENSE. Help > License shows the notice and, when the file LICENSE is next to the program, the full license text.
 
-Suggested citation: Md. Shabbir Rahman Siam, Nanostructure Properties & Atom Calculator, version 1.1, 2026.
+Suggested citation: Md. Shabbir Rahman Siam, Al Jubaer , Nanostructure Properties & Atom Calculator, version 1.1, 2026.
 """
 
 
@@ -1207,7 +1210,7 @@ class App(tk.Tk if tk else object):
         full = read_license_file()
         txt.insert("end", LICENSE_NOTICE)
         txt.insert("end", "\n" + "-" * 70 + "\n\n" + (full if full else
-                   "The full license text is in the file LICENSE.txt that comes with the program, and at "
+                   "The full license text is in the file LICENSE that comes with the program, and at "
                    "https://www.gnu.org/licenses/gpl-3.0.html\n"))
         txt.configure(state="disabled")
 
@@ -1404,7 +1407,7 @@ def selftest():
     check("license texts say GNU General Public License", "GNU General Public License" in LICENSE_NOTICE and "GNU General Public License" in ABOUT_TEXT)
     check("no text still says MIT License", ("MIT" + " License") not in all_text)
     full = read_license_file()
-    check("LICENSE.txt (if present next to the program) is the GNU GPL text", full is None or "GNU GENERAL PUBLIC LICENSE" in full[:300])
+    check("LICENSE (if present next to the program) is the GNU GPL text", full is None or "GNU GENERAL PUBLIC LICENSE" in full[:300])
     print("\nALL CHECKS PASSED" if ok else "\nSOME CHECKS FAILED")
     return 0 if ok else 1
 
@@ -1414,7 +1417,7 @@ def main():
         sys.exit(selftest())
     if tk is None:
         print("Tkinter is not available. Install Python from python.org (it includes Tkinter), "
-              "or run 'py Nanostructure_Properties_&_Atom_Calculator.py selftest' to test without a window.")
+              "or run 'py Nanostructure_Properties_Atom_Calculator.py selftest' to test without a window.")
         return
     if sys.platform.startswith("win"):
         try:                                         # sharp (not blurry) text on Windows

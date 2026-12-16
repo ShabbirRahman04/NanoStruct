@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (launcher fix)
+- Fixed: the nanoHUB tool did not load. `bin/startsizecalc` still started `Nanowire_Size_Calculator.py` after the program file had been renamed, so no window ever opened.
+- The program file is now `Nanostructure_Properties_Atom_Calculator.py` (no spaces or `&`), and `bin/startsizecalc` has an `APP=` line with that name. It stops with a clear message if the file is missing.
+- The workflows (`selftest`, `release`) use the new name. `selftest` now also checks that the launcher starts a file that exists.
+- Help > License reads the license text from `LICENSE` (the name GitHub uses) as well as `LICENSE.txt`.
+
 ## v1.4 (nanoHUB edition)
 - License changed from MIT to the GNU General Public License, version 3 or later (`LICENSE.txt`; notice and full text in Help > License).
 - nanoHUB: launcher files `middleware/invoke`, `bin/startsizecalc` and `bin/startfilexfer`. On nanoHUB, Save as TXT writes into the session results folder and the file-transfer window downloads it to the user's computer.

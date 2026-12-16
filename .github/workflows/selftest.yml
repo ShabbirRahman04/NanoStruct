@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python "Nanostructure properties & Atom Calculator.py" selftest
+      - run: python Nanostructure_Properties_Atom_Calculator.py selftest
       - name: Check the nanoHUB launcher files
         run: |
           for f in middleware/invoke bin/startfilexfer bin/startsizecalc; do
@@ -16,3 +16,9 @@ jobs:
             sh -n "$f"
             if grep -q "$(printf '\r')" "$f"; then echo "$f has Windows line endings"; exit 1; fi
           done
+      - name: Check that the launcher starts a file that exists
+        run: |
+          app=$(sed -n 's/^APP="\(.*\)"$/\1/p' bin/startsizecalc)
+          test -n "$app" || { echo "APP= line not found in bin/startsizecalc"; exit 1; }
+          test -f "$app" || { echo "bin/startsizecalc starts '$app' but that file is not in the repository"; exit 1; }
+          echo "launcher starts $app: found"

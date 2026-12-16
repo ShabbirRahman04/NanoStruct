@@ -13,8 +13,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyinstaller
-      - run: python Nanowire_Size_Calculator.py selftest
-      - run: pyinstaller --onefile --windowed --name Nanowire_Size_Calculator --add-data "LICENSE.txt;." Nanowire_Size_Calculator.py
+      - run: python Nanostructure_Properties_Atom_Calculator.py selftest
+      - run: pyinstaller --onefile --windowed --name Nanostructure_Properties_Atom_Calculator --add-data "LICENSE;." Nanostructure_Properties_Atom_Calculator.py
       - uses: softprops/action-gh-release@v2
         with:
-          files: dist/Nanowire_Size_Calculator.exe
+          files: dist/Nanostructure_Properties_Atom_Calculator.exe

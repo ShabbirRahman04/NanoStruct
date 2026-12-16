@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Nanowire Size Calculator"
+title: "Nanostructure Properties & Atom Calculator"
 version: "1.4"
 license: GPL-3.0-or-later
 authors:
