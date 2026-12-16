@@ -1,6 +1,6 @@
 #!/bin/sh
 
-/usr/bin/invoke_app "$@" -t nwsizecalc \
+/usr/bin/invoke_app "$@" -t nanostruct \
     -w captive \
     -u anaconda-7 \
     -r none \
